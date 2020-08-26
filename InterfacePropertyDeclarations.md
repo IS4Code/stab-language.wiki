@@ -1,0 +1,25 @@
+#summary Declaration of interface properties.
+
+# Interface property declaration
+The syntax to declare a property in an interface is specified by:
+<em><pre>
+interface-property-declaration:
+    annotations,,opt,, type identifier *{* interface-accessors *}* 
+</pre></em>
+<em><pre>
+interface-accessors:
+    annotations,,opt,, *get ;* 
+    annotations,,opt,, *set ;* 
+    annotations,,opt,, *get ;* annotations,,opt,, *set ;* 
+    annotations,,opt,, *set ;* annotations,,opt,, *get ;*
+</pre></em>
+The specified accessors are implicitly ```public``` and ```abstract```.
+
+Some valid property declarations:
+```
+interface A {
+    int P1 { get; } // read-only
+    long P2 { get; set; } // read-write
+    A P3 { set; } // write-only
+}
+```

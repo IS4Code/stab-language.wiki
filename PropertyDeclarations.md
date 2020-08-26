@@ -1,0 +1,84 @@
+#summary Declaration of properties.
+
+# Property declaration
+The syntax to declare a property is specified by:
+<pre>_
+property-declaration:
+    annotations,,opt,, property-modifiers,,opt,, type identifier *{* accessor-declarations *}*
+_</pre>
+
+# Property modifiers
+<pre>_
+property-modifiers:
+    property-modifier
+    property-modifiers property-modifier
+    
+property-modifier:
+    *One of public protected private synchronized native strictfp final abstract virtual override static*
+_</pre>
+Each accessor can be declared with a more restrictive accessibility than the property:
+<pre>_
+accessor-modifiers:
+    accessor-modifier
+    accessor-modifiers accessor-modifier
+    
+accessor-modifier:
+    *One of public protected private* 
+_</pre>
+
+# Accessor declarations
+<pre>_
+accessor-declarations:
+    get-accessor-declaration set-accessor-declaration,,opt,, 
+    set-accessor-declaration get-accessor-declaration,,opt,,
+    
+get-accessor-declaration:
+    annotations,,opt,, accessor-modifiers,,opt,, *get* accessor-body
+    
+set-accessor-declaration:
+    annotations,,opt,, accessor-modifiers,,opt,, *set* accessor-body
+    
+accessor-body:
+    block
+    ;
+_</pre>
+
+The sample:
+```
+public class C {
+    private int prop;
+    public int Prop {
+        get {
+            return prop;
+        }
+        protected set {
+            prop = value;
+        }
+    }
+}
+```
+is equivalent to the program with an automatically implemented property:
+```
+public class C {
+    public int Prop {
+        get;
+        protected set;
+    }
+}
+```
+In this case the compiler generates a private inaccessible field.
+
+The previous examples are equivalent to the following Java program:
+```
+public class C {
+    private int prop;
+    @stab.lang.PropertyGet
+    public final int getProp() {
+        return prop;
+    }
+    @stab.lang.PropertySet
+    protected final void setProp(int value) {
+        prop = value;
+    }
+}
+```

@@ -1,0 +1,19 @@
+#summary Declaration of interface indexers.
+
+# Interface indexer declaration
+The syntax to declare a indexer in an interface is specified by:
+<em><pre>
+interface-property-declaration:
+    annotations,,opt,, type *this* `[` formal-parameter-list `]` *{* interface-accessors *}*
+</pre></em>
+The specified accessors are implicitly ```public``` and ```abstract```.
+
+Some valid indexer declarations:
+```
+using java.lang;
+interface A {
+    int this[int i] { get; }
+    String this[String s] { get; set; }
+    String this[int i, String s] { set; }
+}
+```

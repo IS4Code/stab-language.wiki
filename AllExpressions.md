@@ -1,0 +1,363 @@
+#summary Expressions grammar
+<wiki:toc max_depth="3" />
+
+# Expressions
+The grammar of expressions is specified by the following production:
+<pre>_
+expression:
+    lambda-expression
+    assignment-expression
+    conditional-expression
+    query-expression
+_</pre>
+
+## Lambda expressions
+A lambda expression defines is a concise syntax to define delegates, simple interfaces or expression trees.
+<pre>_
+lambda-expression:
+    lambda-signature *=>* expression
+    lambda-signature *=>* block
+_</pre>
+<pre>_
+lambda-signature:
+    *(* explicit-lambda-parameter-list,,opt,, *)* 
+    *(* identifier-list,,opt,, *)* 
+    identifier
+_</pre>
+<pre>_
+explicit-lambda-parameter-list:
+    explicit-lambda-parameter
+    explicit-lambda-parameter-list *,* explicit-lambda-parameter
+_</pre>
+<pre>_
+explicit-lambda-parameter:
+    type identifier
+_</pre>
+
+## Assignment expressions
+An assignment expression modify the value of a variable or the value of a property.
+<pre>_
+assignment-expression:
+    unary-expression assignment-operator expression
+_</pre>
+<pre>_
+assignment-operator:
+    *One of: = += -= *= /= %= &= |= ^= <<= >>= >>>=*
+_</pre>
+
+## Conditional expressions
+A conditional expression evaluates an expression based on the value of a boolean expression.
+<pre>_
+conditional-expression:
+    null-coalescing-expression
+    null-coalescing-expression *?* expression *:* expression
+_</pre>
+
+## Null coalescing expressions
+A null coalescing expression returns the evaluation of a first expression if non-null, otherwise the evaluation of a second expression.
+<pre>_
+null-coalescing-expression:
+    conditional-or-expression
+    conditional-or-expression *??* null-coalescing-expression
+_</pre>
+
+## Conditional or expressions
+A conditional or expression returns the evaluation of a first boolean expression if true, otherwise the evaluation of a second expression.
+<pre>_
+conditional-or-expression:
+    conditional-and-expression
+    conditional-or-expression *||* conditional-and-expression
+_</pre>
+
+## Conditional and expressions
+A conditional and expression returns the evaluation of a first boolean expression if false, otherwise the evaluation of a second expression.
+<pre>_
+conditional-and-expression:
+    inclusive-or-expression
+    conditional-and-expression *&&* inclusive-or-expression
+_</pre>
+
+## Inclusive or expressions
+An inclusive or expression returns true if one of the boolean expression operands evaluates to true. If operands are of an integral type, a bitwise operation is performed.
+<pre>_
+inclusive-or-expression:
+    exclusive-or-expression
+    inclusive-or-expression *|* exclusive-or-expression
+_</pre>
+
+## Exclusive or expressions
+An exclusive or expression returns true if the boolean expression operands evaluates to the different values. If operands are of an integral type, a bitwise operation is performed.
+<pre>_
+exclusive-or-expression:
+    and-expression
+    exclusive-or-expression *^* and-expression
+_</pre>
+
+## And expressions
+The and expression returns true if both boolean expression operands evaluates to true. If operands are of an integral type, a bitwise operation is performed.
+<pre>_
+and-expression:
+    equality-expression
+    and-expression *&* equality-expression
+_</pre>
+
+## Equality expressions
+An equality expression tests whether operand expressions are considered equal or different.
+<pre>_
+equality-expression:
+    relational-expression
+    equality-expression *==* relational-expression
+    equality-expression *!=* relational-expression
+_</pre>
+
+## Relational expressions
+A relational expression tests the order relation of operand expressions. When the operator is ```instanceof``` or ```as``` the left operand is compared to a specified type.
+<pre>_
+relational-expression:
+    shift-expression
+    relational-expression *<* shift-expression
+    relational-expression *>* shift-expression
+    relational-expression *<=* shift-expression
+    relational-expression *>=* shift-expression
+    relational-expression *instanceof* type
+    relational-expression *as* type
+_</pre>
+
+## Shift expressions
+A shift expression is used to shift the bits of an integral type.
+<pre>_
+shift-expression:
+    additive-expression
+    shift-expression *<<* additive-expression
+    shift-expression *>>* additive-expression
+    shift-expression *>>>* additive-expression
+_</pre>
+
+## Additive expressions
+An additive expression adds or subtracts numeric types or delegate types. The addition is also used to build strings.
+<pre>_
+additive-expression:
+    multiplicative-expression
+    additive-expression *+* multiplicative-expression
+    additive-expression *-* multiplicative-expression
+_</pre>
+
+## Multiplicative expressions
+A multiplicative expression multiplies or divides numeric types.
+<pre>_
+multiplicative-expression:
+    unary-expression
+    multiplicative-expression *`*`* unary-expression
+    multiplicative-expression */* unary-expression
+    multiplicative-expression *%* unary-expression
+_</pre>
+
+## Unary expression
+An unary expression applies an unary operator to an expression.
+<pre>_
+unary-expression:
+    primary-expression
+    *+* unary-expression
+    *-* unary-expression
+    *!* unary-expression
+    *~* unary-expression
+    *(* type *)* unary-expression
+    pre-decrement-expression
+    pre-increment-expression
+_</pre>
+<pre>_
+pre-decrement-expression:
+    *--* unary-expression
+_</pre>
+<pre>_
+pre-increment-expression:
+    *++* unary-expression
+_</pre>
+
+## Primary expressions
+A primary expression is the building block or more complex expressions.
+<pre>_
+primary-expression:
+    no-array-creation-expression
+    *new* array-dimensions array-initializer
+    *new* type array-sizes array-dimensions,,opt,, array-initializer,,opt,,
+_</pre>
+<pre>_
+array-dimensions:
+    *`[` `]`* 
+    array-dimensions *`[` `]`*
+_</pre>
+<pre>_
+array-sizes:
+    *`[`* expression *`]`* 
+    array-sizes *`[`* expression *`]`*
+_</pre>
+<pre>_
+array-initializer:
+    *{* expression-list,,opt,, *}* 
+    *{* expression-list `,`,,opt,, *}*
+_</pre>
+<pre>_
+no-array-creation-expression:
+    literal
+    identifier type-argument-list,,opt,, 
+    *(* expression *)* 
+    primary-expression *.* identifier type-argument-list,,opt,, 
+    class-name *.* identifier type-argument-list,,opt,, 
+    primary-expression *(* argument-list,,opt,, *)* 
+    no-array-creation-expression *`[`* argument-list *`]`* 
+    *this* 
+    *super .* identifier
+    *super `[`* argument-list *`]`* 
+    *new* type *(* argument-list,,opt,, *)* object-or-collection-initializer,,opt,, 
+    *new* type object-or-collection-initializer
+    *new* anonymous-object-initializer
+    *typeof (* type *)*  
+    *typeof ( void )* 
+    *sizeof (* expression *)* 
+    post-decrement-expression
+    post-increment-expression
+_</pre>
+<pre>_
+object-or-collection-initializer:
+    object-initializer
+    collection-initializer
+_</pre>
+<pre>_
+object-initializer:
+    *{* member-initializer-list,,opt,, *}* 
+    *{* member-initializer-list *,*,,opt,, *}*
+_</pre>
+<pre>_
+member-initializer-list:
+    member-initializer
+    member-initializer-list *,* member-initializer
+_</pre>
+<pre>_
+member-initializer:
+    identifier *=* expression
+    identifier *=* object-or-collection-initializer
+_</pre>
+<pre>_
+collection-initializer:
+    *{* element-initializer-list,,opt,, *}* 
+    *{* element-initializer-list *,*,,opt,, *}*
+_</pre>
+<pre>_
+element-initializer-list:
+    element-initializer
+    element-initializer-list *,* element-initializer
+_</pre>
+<pre>_
+element-initializer:
+    conditional-expression
+    lambda-expression
+    query-expression
+    *{* expression-list *}*
+_</pre>
+<pre>_
+expression-list:
+    expression
+    expression-list *,* expression
+_</pre>
+<pre>_
+post-decrement-expression:
+    unary-expression *--* 
+_</pre>
+<pre>_
+post-increment-expression:
+    unary-expression *++* 
+_</pre>
+<pre>_
+argument-list:
+    expression
+    argument-list *,* expression
+_</pre>
+
+### Literals
+Literals are used to represent values directly.
+<pre>_
+literal:
+     *true* 
+     *false* 
+     *null* 
+     integer-literal
+     real-literal
+     character-literal
+     string-literal
+_</pre>
+
+### Anonymous object creation
+Anonymous objects are simple objects specified and created directly inside a method.
+<pre>_
+anonymous-object-initializer:
+    *{* member-declarator-list,,opt,, *}* 
+    *{* member-declarator-list *,*,,opt,, *}*
+_</pre>
+<pre>_
+member-declarator-list:
+    member-declarator
+    member-declarator-list *,* member-declarator
+_</pre>
+<pre>_
+member-declarator:
+    identifier
+    primary-expression *.* identifier
+    class-name *.* identifier
+_</pre>
+In the example
+```
+var obj1 = new { Name = "Smith", Age = 30 };
+var obj2 = new { obj1.Name, Age = 40 };
+var obj3 = new { obj2.Name, obj1.Age };
+```
+a single class is automatically created by the compiler because all three objects have the same properties defined in the same order:
+```
+using java.lang;
+class C {
+    C(String name, int age) {
+        this.Name = name;
+        this.Age = age;
+    }
+
+    public String Name { get; private set; }
+    public int Age { get; private set; }
+
+    public override boolean equals(Object obj) {
+        if (!(obj instanceof C)) return false;
+        C other = (C)obj;
+        if (!this.Name.equals(other.Name)) return false;
+        if (this.Age != other.Age) return false;
+        return true;
+    }
+    public override int hashCode() {
+        int result = this.Name.hashCode();
+        result ^= this.Age;
+        return result;
+    }
+}
+```
+where ```C``` is an inaccessible generated name.
+```equals``` and ```hashCode``` are overriden in order to be able to compare anonymous object instances.
+
+### ```typeof``` expressions
+A ```typeof``` expression retrieves the runtime class of the evaluation of an expression.
+```
+var c = typeof(java.lang.String);
+```
+is equivalent to the Java code:
+```
+Class<String> c = String.class;
+```
+
+### ```sizeof``` expressions
+A ```sizeof``` expression computes the number of elements of an array.
+In the example
+```
+var size = sizeof(new int![pic](3));
+```
+the value of ```size``` is 3.
+It is equivalent to the Java code:
+```
+int size = (new int![pic](3)).length;
+```

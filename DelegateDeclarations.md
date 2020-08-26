@@ -1,0 +1,21 @@
+#summary Declaration of delegates.
+
+# Delegate declaration
+The syntax to declare a delegate is specified by:
+<em><pre>
+delegate-declaration:
+    annotations,,opt,, delegate-modifiers,,opt,, *delegate* return-type identifier type-parameter-list,,opt,, *(* formal-parameter-list,,opt,, *)* 
+            type-parameter-constraints-clauses,,opt,, ;
+</pre></em>
+A delegate type is an abstract class derived from ```stab.lang.Delegate```. It defines an abstract method named ```invoke``` with the same signature as the delegate.
+
+# Delegate modifiers
+The delegate modifiers control the access to the type. Only nested delegates can be ```protected``` or ```private```.
+<em><pre>
+delegate-modifiers:
+    delegate-modifier
+    delegate-modifiers delegate-modifier
+    
+delegate-modifier:
+    *One of public protected private*
+</pre></em>

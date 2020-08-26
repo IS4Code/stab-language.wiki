@@ -1,0 +1,43 @@
+#summary Declaration of enums.
+<wiki:toc max_depth="3"/>
+
+# Enum declaration
+The syntax to declare an enum is specified by:
+<em><pre>
+enum-declaration:
+    annotations,,opt,, enum-modifiers,,opt,, *enum* identifier type-base,,opt,, enum-body *;*,,opt,,
+</pre></em>
+An enum is a special kind of class derived from ```java.lang.Enum``` and providing a special syntax to declare static fields of that type.
+
+# Enum modifiers
+The enum modifiers in Stab have the same usage and semantic as the enum modifiers in Java.
+<em><pre>
+enum-modifiers:
+    enum-modifier
+    enum-modifiers enum-modifier
+    
+enum-modifier:
+    *One of public protected private* 
+</pre></em>
+
+# Enum body
+The enum body is the place where the members of an enum are declared.
+<em><pre>
+enum-body:
+    *{* enum-constant-declarations,,opt,, *,*,,opt,, enum-member-declarations,,opt,, *}* 
+</pre></em>
+<em><pre>
+enum-member-declarations:
+    *;*,,opt,, class-member-declarations
+</pre></em>
+
+## Enum constant declarations
+An enum constant is a static field holding an instance of the enum type.
+<em><pre>
+enum-constant-declarations:
+    enum-constant-declaration
+    enum-constant-declarations *,* enum-constant-declaration
+    
+enum-constant-declaration:
+    annotations,,opt,, identifier argument-list,,opt,, 
+</pre></em>

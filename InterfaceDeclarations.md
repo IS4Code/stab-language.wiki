@@ -1,0 +1,40 @@
+#summary Declaration of interfaces.
+<wiki:toc max_depth="3"/>
+
+# Interface declaration
+The syntax to declare an interface is specified by:
+<em><pre>
+interface-declaration:
+    annotations,,opt,, interface-modifiers,,opt,, *interface* identifier type-parameter-list,,opt,, type-base,,opt,, 
+        type-parameter-constraints-clauses,,opt,, interface-body *;*,,opt,,
+</pre></em>
+
+# Interface modifiers
+The interface modifiers in Stab have the same usage and semantic as the interface modifiers in Java.
+<em><pre>
+interface-modifiers:
+    interface-modifier
+    interface-modifiers interface-modifier
+    
+interface-modifier:
+    *One of public protected private*
+</pre></em>
+
+# Type base specification
+In the case of interfaces, the type base is a list of interfaces.
+
+# Interface body
+The interface body is the place where the members of an interface are declared. Only methods, properties, and indexer can be declared.
+<em><pre>
+interface-body:
+    *{* interface-member-declarations,,opt,, *}*
+    
+interface-member-declarations:
+    interface-member-declaration
+    interface-member-declarations interface-member-declaration
+    
+interface-member-declaration:
+    interface-method-declaration
+    interface-property-declaration
+    interface-indexer-declaration
+</pre></em>
